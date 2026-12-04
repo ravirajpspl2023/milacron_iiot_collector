@@ -16,10 +16,27 @@ class SubHandler:
             tag_name = meta["name"]
             desc = meta["desc"]
 
-            ts = data.monitored_item.Value.SourceTimestamp or datetime.utcnow()
+            # Prefer OPC-UA SourceTimestamp; fall back to ServerTimestamp, then UTC now
+            ts = None
+            try:
+                value_obj = data.monitored_item.Value
+                ts = getattr(value_obj, "SourceTimestamp", None) or getattr(
+                    value_obj, "ServerTimestamp", None
+                )
+            except Exception:
+                ts = None
 
-            # Adjust arguments if your DataSaver.save() expects a different signature
-            self.data_saver.save(tag_name, val, ts, desc)
+            if ts is None:
+                ts = datetime.utcnow()
+
+            # DataSaver.save() expects a single dict
+            payload = {
+                "tag": tag_name,
+                "value": val,
+                "timestamp": ts.isoformat() if hasattr(ts, "isoformat") else str(ts),
+                "description": desc,
+            }
+            self.data_saver.save(payload)
 
         except Exception:
             logger.exception("Error in datachange_notification")

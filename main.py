@@ -14,4 +14,4 @@ if __name__ == "__main__":
     
     config = load_config()
     collector = MilacronOPCUAClient(config_path="config.json")
-    collector.run()
+    collector.start()
