@@ -13,5 +13,5 @@ if __name__ == "__main__":
     logger.info("=== MILACRON IIoT OPC-UA Collector Started ===")
     
     config = load_config()
-    collector = MilacronOPCUAClient(config, logger)
+    collector = MilacronOPCUAClient(config_path="config.json")
     collector.run()
