@@ -1,0 +1,22 @@
+{
+  "server_url": "opc.tcp://172.17.1.32:4840",
+  "subscription_interval_ms": 500,
+  "csv_file": "data/machine_data.csv",
+  "nodes": [
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisPrsInj1", "name": "PrsInj1", "desc": "Injection Pressure 1" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisPrsInj2", "name": "PrsInj2", "desc": "Injection Pressure 2" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisPrsInj3", "name": "PrsInj3", "desc": "Injection Pressure 3" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisPrsInj4", "name": "PrsInj4", "desc": "Injection Pressure 4" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisPrsInj5", "name": "PrsInj5", "desc": "Injection Pressure 5" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisPrsInj6", "name": "PrsInj6", "desc": "Injection Pressure 6" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTemp1", "name": "Temp1", "desc": "Temperature Zone 1" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTemp2", "name": "Temp2", "desc": "Temperature Zone 2" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTemp3", "name": "Temp3", "desc": "Temperature Zone 3" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTemp4", "name": "Temp4", "desc": "Temperature Zone 4" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTemp5", "name": "Temp5", "desc": "Temperature Zone 5" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTemp6", "name": "Temp6", "desc": "Temperature Zone 6" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTime1", "name": "Time1", "desc": "Cycle Time 1" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendDataDisTime5", "name": "Time5", "desc": "Cycle Time 5" },
+    { "node_id": "ns=6;s=::pgTrendDat:TrendSave_Status", "name": "TrendSave_Status", "desc": "Trend Save Status" }
+  ]
+}
